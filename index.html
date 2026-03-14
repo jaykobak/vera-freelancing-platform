@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Vera - Where true talent meets real opportunity.</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .nav-link-hover {
+            position: relative;
+            display: inline-block;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link-hover::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: currentColor;
+            transition: width 0.3s ease-out;
+            opacity: 0.6;
+        }
+
+        .nav-link-hover:hover::after {
+            width: 100%;
+        }
+
+        .dark .nav-link-hover::after {
+            background-color: currentColor;
+        }
+
+        .carousel-item {
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+        }
+
+        .carousel-item.active {
+            opacity: 1;
+        }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#006666",
+                        "accent": "#B8860B",
+                        "background-light": "#F8F8F8",
+                        "background-dark": "#121212",
+                        "text-light": "#1A1A1A",
+                        "text-dark": "#FDFBF6",
+                        "subtle-light": "#EEEEEE",
+                        "subtle-dark": "#242424",
+                    },
+                    fontFamily: {
+                        "display": ["Montserrat", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    letterSpacing: {
+                        tightest: '-.075em',
+                        tighter: '-.05em',
+                        tight: '-.025em',
+                        normal: '0',
+                        wide: '.025em',
+                        wider: '.05em',
+                        widest: '.1em',
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-text-light dark:text-text-dark antialiased">
+    <div class="relative flex min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+        <div class="layout-container flex h-full grow flex-col">
+            <header class="fixed top-0 z-50 w-full px-4 pt-4 lg:px-6 lg:pt-6">
+                <div
+                    class="max-w-[90rem] mx-auto rounded-full bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm border border-subtle-light/50 dark:border-subtle-dark/50 shadow-sm">
+                    <div class="flex items-center justify-between whitespace-nowrap py-4 px-6 lg:px-8">
+                        <a class="flex items-center gap-2.5" href="#">
+                            <svg class="h-8 w-8 text-primary" fill="none" height="24" stroke="currentColor"
+                                stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"
+                                width="24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M2 16.5l5.5-5.5"></path>
+                                <path d="M16.5 11L22 16.5"></path>
+                                <path d="M12 22V2"></path>
+                            </svg>
+                            <h1 class="text-text-light dark:text-text-dark text-xl font-semibold tracking-tight">Vera
+                            </h1>
+                        </a>
+                        <div class="hidden md:flex flex-1 justify-center items-center gap-10">
+                            <a class="nav-link-hover text-text-light dark:text-text-dark text-sm font-medium leading-normal tracking-wide"
+                                href="#">How It Works</a>
+                            <a class="nav-link-hover text-text-light dark:text-text-dark text-sm font-medium leading-normal tracking-wide"
+                                href="#">For Clients</a>
+                            <a class="nav-link-hover text-text-light dark:text-text-dark text-sm font-medium leading-normal tracking-wide"
+                                href="#">For Talent</a>
+                        </div>
+                        <div class="flex gap-4">
+                            <button
+                                class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-10 px-6 bg-transparent text-text-light dark:text-text-dark text-sm font-medium leading-normal tracking-wide border border-text-light/20 dark:border-text-dark/20 hover:bg-subtle-light dark:hover:bg-subtle-dark transition-colors">
+                                <span class="truncate">Log In</span>
+                            </button>
+                            <button
+                                class="hidden sm:flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-10 px-6 bg-primary text-white text-sm font-medium leading-normal tracking-wide hover:opacity-90 transition-opacity">
+                                <span class="truncate">Join Network</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <main class="flex-1">
+                <section
+                    class="relative min-h-screen flex items-center justify-center pt-20 pb-12 overflow-hidden text-white">
+                    <div class="absolute inset-0 z-0">
+                        <div class="absolute inset-0 bg-cover bg-center transition-opacity"
+                            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB_xPB9v3mmQOmtJhxzQAg7oazq7vcau8sF-Owh1vSGC2Pg4HesSF21Waxy66p_HgR0s7t7dTMKiJnI253Lgry1o7h2TwtlkJVRivWpRxOOMp5rYXBNpvCIrII1RYdPkr4Dxm9dGzzziQ1UJ1wSxrZwf63pwFGGErBrRMTnOGnYsNa4EBEIuYII4ZL2ZS9kc7UPDO44n5SM_N6uHYP-2Bwi612oMZstKZGUBaXvZ-QH75_H0RT7eRIo_T9--mYu3Z6fvB32x09vB_M');">
+                        </div>
+                        <div class="absolute inset-0 bg-black/55"></div>
+                    </div>
+                    <div class="max-w-[90rem] mx-auto px-6 lg:px-12 w-full relative z-10">
+                        <div class="flex flex-col items-center text-center gap-8 py-20 lg:py-40">
+                            <div class="flex flex-col gap-6 max-w-5xl">
+                                <h1
+                                    class="text-text-dark text-5xl font-bold leading-tight tracking-tighter sm:text-6xl lg:text-7xl">
+                                    Where true talent meets<br />real opportunity
+                                </h1>
+                                <p
+                                    class="text-text-dark/80 text-lg font-medium leading-relaxed md:text-xl max-w-2xl mx-auto">
+                                    Vera is the exclusive platform for the world's most sought-after independent
+                                    professionals to connect with visionary projects and discerning clients.
+                                </p>
+                            </div>
+                            <button
+                                class="flex min-w-[120px] max-w-[480px] cursor-pointer items-center justify-center gap-4 overflow-hidden rounded-xl bg-primary pl-6 pr-2 py-2 text-white text-base font-medium leading-normal tracking-wide hover:opacity-90 transition-opacity mt-6 group">
+                                <span class="truncate">Discover Talent</span>
+                                <span
+                                    class="flex items-center justify-center size-10 bg-white/20 rounded-lg group-hover:bg-white/30 transition-colors">
+                                    <span class="material-symbols-outlined text-white">arrow_forward</span>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+                <section class="py-24 md:py-32">
+                    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+                        <div
+                            class="bg-background-light dark:bg-subtle-dark rounded-xl shadow-lg border-t-8 border-primary overflow-hidden">
+                            <div class="grid grid-cols-1 md:grid-cols-2">
+                                <div
+                                    class="p-8 md:p-12 lg:p-16 border-b md:border-b-0 md:border-r border-subtle-light dark:border-subtle-dark/50">
+                                    <h2
+                                        class="text-3xl lg:text-4xl font-semibold tracking-tight text-text-light dark:text-text-dark">
+                                        The Old Way</h2>
+                                    <p class="mt-2 text-lg text-red-600 dark:text-red-400 font-medium tracking-wide">Red
+                                        Flags</p>
+                                    <ul class="mt-8 space-y-6">
+                                        <li class="flex items-start gap-4">
+                                            <span class="text-2xl mt-0.5">❌</span>
+                                            <div>
+                                                <h3 class="text-xl font-medium text-text-light dark:text-text-dark">
+                                                    Search Overload</h3>
+                                                <p
+                                                    class="mt-1 text-text-light/70 dark:text-text-dark/70 leading-relaxed">
+                                                    Endless scrolling through unqualified profiles, wasting valuable
+                                                    time and resources.</p>
+                                            </div>
+                                        </li>
+                                        <li class="flex items-start gap-4">
+                                            <span class="text-2xl mt-0.5">📉</span>
+                                            <div>
+                                                <h3 class="text-xl font-medium text-text-light dark:text-text-dark">
+                                                    Value Erosion</h3>
+                                                <p
+                                                    class="mt-1 text-text-light/70 dark:text-text-dark/70 leading-relaxed">
+                                                    A race to the bottom on price, where true expertise is undervalued
+                                                    and quality is compromised.</p>
+                                            </div>
+                                        </li>
+                                        <li class="flex items-start gap-4">
+                                            <span class="text-2xl mt-0.5">🚫</span>
+                                            <div>
+                                                <h3 class="text-xl font-medium text-text-light dark:text-text-dark">
+                                                    Project Risk</h3>
+                                                <p
+                                                    class="mt-1 text-text-light/70 dark:text-text-dark/70 leading-relaxed">
+                                                    Unvetted talent leading to missed deadlines, poor communication, and
+                                                    failed projects.</p>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="p-8 md:p-12 lg:p-16">
+                                    <h2
+                                        class="text-3xl lg:text-4xl font-semibold tracking-tight text-text-light dark:text-text-dark">
+                                        The Vera Way</h2>
+                                    <p class="mt-2 text-lg text-primary dark:text-primary/90 font-medium tracking-wide">
+                                        Solution &amp; Proof</p>
+                                    <div class="mt-8">
+                                        <h3 class="text-xl font-medium text-text-light dark:text-text-dark">Proof:
+                                            Curated Shortlist &amp; Precision</h3>
+                                        <div
+                                            class="mt-4 aspect-[4/3] w-full rounded-lg bg-subtle-light dark:bg-background-dark/50 border border-subtle-light dark:border-subtle-dark/50 p-4 shadow-inner">
+                                            <div class="w-full h-full flex flex-col gap-3">
+                                                <div class="flex justify-between items-center">
+                                                    <p class="text-sm font-semibold text-primary">Top Matches for
+                                                        "Senior UX Designer"</p>
+                                                    <span class="text-xs text-text-light/60 dark:text-text-dark/60">3
+                                                        Results</span>
+                                                </div>
+                                                <div class="flex-1 flex flex-col gap-2.5 overflow-hidden">
+                                                    <div
+                                                        class="flex items-center gap-3 p-3 bg-background-light dark:bg-subtle-dark/60 rounded-md border border-subtle-light dark:border-subtle-dark/50">
+                                                        <div class="size-8 rounded-full bg-accent/20"></div>
+                                                        <div class="flex-1">
+                                                            <div
+                                                                class="h-3 w-3/4 bg-subtle-light dark:bg-background-dark rounded-full">
+                                                            </div>
+                                                        </div>
+                                                        <div class="flex items-center gap-1">
+                                                            <span class="text-sm font-bold text-accent">5.0</span>
+                                                            <span
+                                                                class="material-symbols-outlined !text-base text-accent !font-light">star</span>
+                                                        </div>
+                                                    </div>
+                                                    <div
+                                                        class="flex items-center gap-3 p-3 bg-background-light dark:bg-subtle-dark/60 rounded-md border-2 border-primary shadow-sm">
+                                                        <div class="size-8 rounded-full bg-accent/20"></div>
+                                                        <div class="flex-1">
+                                                            <div
+                                                                class="h-3 w-1/2 bg-subtle-light dark:bg-background-dark rounded-full">
+                                                            </div>
+                                                        </div>
+                                                        <div class="flex items-center gap-1">
+                                                            <span class="text-sm font-bold text-accent">4.9</span>
+                                                            <span
+                                                                class="material-symbols-outlined !text-base text-accent !font-light">star</span>
+                                                        </div>
+                                                    </div>
+                                                    <div
+                                                        class="flex items-center gap-3 p-3 bg-background-light dark:bg-subtle-dark/60 rounded-md border border-subtle-light dark:border-subtle-dark/50">
+                                                        <div class="size-8 rounded-full bg-accent/20"></div>
+                                                        <div class="flex-1">
+                                                            <div
+                                                                class="h-3 w-2/3 bg-subtle-light dark:bg-background-dark rounded-full">
+                                                            </div>
+                                                        </div>
+                                                        <div class="flex items-center gap-1">
+                                                            <span class="text-sm font-bold text-accent">4.9</span>
+                                                            <span
+                                                                class="material-symbols-outlined !text-base text-accent !font-light">star</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="py-24 md:py-32 bg-[#fafafa] dark:bg-[#202020]">
+                    <div class="max-w-6xl mx-auto px-6 lg:px-8">
+                        <div class="bg-background-light dark:bg-subtle-dark rounded-2xl p-8 md:p-12 lg:p-16">
+                            <div class="text-center mb-16 md:mb-24">
+                                <h2
+                                    class="text-4xl lg:text-5xl font-bold tracking-tighter text-text-light dark:text-text-dark">
+                                    The Verification Gateway</h2>
+                                <p class="mt-4 max-w-3xl mx-auto text-lg text-text-light/70 dark:text-text-dark/70">Our
+                                    4-Step Path to True Talent. This rigorous process ensures only the most qualified
+                                    professionals join our network, guaranteeing quality and reliability for every
+                                    project.</p>
+                            </div>
+                            <div class="relative flex flex-col items-center">
+                                <svg class="absolute top-0 left-1/2 -translate-x-1/2 w-1 h-full hidden md:block"
+                                    fill="none" height="100%" width="2" xmlns="http://www.w3.org/2000/svg">
+                                    <path class="text-primary/20 dark:text-primary/30" d="M1 0V1400" stroke="#006666"
+                                        stroke-dasharray="8 8" stroke-width="2"></path>
+                                </svg>
+                                <div class="space-y-16 md:space-y-24 w-full">
+                                    <div class="relative grid md:grid-cols-2 items-center gap-8 md:gap-16">
+                                        <div class="md:pr-8">
+                                            <div
+                                                class="p-6 md:p-8 bg-background-light dark:bg-subtle-dark/50 border border-subtle-light dark:border-subtle-dark/50 rounded-lg -rotate-1 transform-gpu">
+                                                <div class="flex items-center justify-between mb-4">
+                                                    <span
+                                                        class="text-xs font-semibold uppercase tracking-widest text-primary">Apply</span>
+                                                    <div class="h-2 w-16 bg-primary/20 rounded-full"></div>
+                                                </div>
+                                                <div class="bg-subtle-light dark:bg-background-dark p-4 rounded-md">
+                                                    <p class="text-sm font-medium">Freelancer Application</p>
+                                                    <div class="mt-4 space-y-3">
+                                                        <div class="h-3 w-1/4 bg-primary/20 rounded-full"></div>
+                                                        <div
+                                                            class="h-6 w-full bg-primary/10 dark:bg-primary/20 rounded">
+                                                        </div>
+                                                        <div class="h-3 w-1/3 bg-primary/20 rounded-full"></div>
+                                                        <div
+                                                            class="h-6 w-full bg-primary/10 dark:bg-primary/20 rounded">
+                                                        </div>
+                                                        <div
+                                                            class="h-6 w-1/3 bg-primary/50 dark:bg-primary/60 rounded-full self-start">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div
+                                                    class="absolute -top-3 -left-3 size-8 bg-background-light dark:bg-subtle-dark border border-primary rounded-full flex items-center justify-center text-primary font-bold text-sm">
+                                                    1</div>
+                                            </div>
+                                        </div>
+                                        <div class="md:pl-8">
+                                            <h3 class="text-2xl font-bold text-primary">Application</h3>
+                                            <p class="mt-2 text-lg text-text-light/80 dark:text-text-dark/80">Submit
+                                                Your Credentials. A straightforward process to share your portfolio,
+                                                experience, and establish your minimum protected rate, setting the
+                                                foundation for high-value engagements.</p>
+                                        </div>
+                                    </div>
+                                    <div class="relative grid md:grid-cols-2 items-center gap-8 md:gap-16">
+                                        <div class="md:pl-8 md:order-last">
+                                            <div
+                                                class="relative p-1 bg-gradient-to-tr from-primary/50 to-primary/20 rounded-lg rotate-1 transform-gpu">
+                                                <div
+                                                    class="p-6 md:p-8 bg-background-light dark:bg-subtle-dark/50 rounded-md">
+                                                    <div class="flex items-center justify-between mb-4">
+                                                        <span
+                                                            class="text-xs font-semibold uppercase tracking-widest text-primary">Vetting</span>
+                                                        <span
+                                                            class="text-xs font-bold px-2 py-0.5 bg-yellow-400/20 text-yellow-600 dark:bg-yellow-300/20 dark:text-yellow-300 rounded-full">PENDING</span>
+                                                    </div>
+                                                    <div class="bg-subtle-light dark:bg-background-dark p-4 rounded-md">
+                                                        <div class="flex gap-4">
+                                                            <div
+                                                                class="size-12 rounded-full bg-primary/10 dark:bg-primary/20 flex-shrink-0">
+                                                            </div>
+                                                            <div class="w-full space-y-2">
+                                                                <div class="h-4 w-3/4 bg-primary/20 rounded-full"></div>
+                                                                <div
+                                                                    class="h-3 w-1/2 bg-primary/10 dark:bg-primary/20 rounded-full">
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="mt-4 space-y-2">
+                                                            <div
+                                                                class="h-3 w-full bg-primary/10 dark:bg-primary/20 rounded-full">
+                                                            </div>
+                                                            <div
+                                                                class="h-3 w-2/3 bg-primary/10 dark:bg-primary/20 rounded-full">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div
+                                                        class="absolute -top-3 -right-3 size-8 bg-background-light dark:bg-subtle-dark border border-primary rounded-full flex items-center justify-center text-primary font-bold text-sm">
+                                                        2</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="md:pr-8">
+                                            <h3 class="text-2xl font-bold text-primary">Vetting</h3>
+                                            <p class="mt-2 text-lg text-text-light/80 dark:text-text-dark/80">
+                                                Human-Powered Review. Our experts meticulously evaluate your submission,
+                                                references, and soft skills to ensure alignment with Vera's standard of
+                                                excellence.</p>
+                                        </div>
+                                    </div>
+                                    <div class="relative grid md:grid-cols-2 items-center gap-8 md:gap-16">
+                                        <div class="md:pr-8">
+                                            <div
+                                                class="relative p-1 bg-gradient-to-tr from-accent/60 to-accent/30 rounded-lg shadow-lg shadow-accent/20 -rotate-1 transform-gpu">
+                                                <div
+                                                    class="p-6 md:p-8 bg-background-light dark:bg-subtle-dark/50 rounded-md">
+                                                    <div class="flex items-center justify-between mb-4">
+                                                        <span
+                                                            class="text-xs font-semibold uppercase tracking-widest text-accent">Status</span>
+                                                        <span
+                                                            class="flex items-center gap-1.5 text-xs font-bold px-2 py-0.5 bg-green-400/20 text-green-600 dark:bg-green-300/20 dark:text-green-300 rounded-full">
+                                                            <span
+                                                                class="material-symbols-outlined !text-sm">verified</span>
+                                                            APPROVED</span>
+                                                    </div>
+                                                    <div class="grid grid-cols-2 gap-3">
+                                                        <div
+                                                            class="col-span-2 p-3 bg-subtle-light dark:bg-background-dark rounded">
+                                                            <div class="h-3 w-1/2 bg-accent/20 rounded-full"></div>
+                                                        </div>
+                                                        <div
+                                                            class="p-3 bg-subtle-light dark:bg-background-dark rounded">
+                                                            <div class="h-3 w-3/4 bg-accent/20 rounded-full"></div>
+                                                        </div>
+                                                        <div
+                                                            class="p-3 bg-subtle-light dark:bg-background-dark rounded">
+                                                            <div class="h-3 w-2/3 bg-accent/20 rounded-full"></div>
+                                                        </div>
+                                                    </div>
+                                                    <div
+                                                        class="absolute -top-3 -left-3 size-8 bg-background-light dark:bg-subtle-dark border border-accent rounded-full flex items-center justify-center text-accent font-bold text-sm">
+                                                        3</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="md:pl-8">
+                                            <h3 class="text-2xl font-bold text-accent">Certification</h3>
+                                            <p class="mt-2 text-lg text-text-light/80 dark:text-text-dark/80">'Vera
+                                                Status' Granted. Upon successful vetting, your profile is activated,
+                                                certifying you as a top-tier professional and granting you access to our
+                                                exclusive network.</p>
+                                        </div>
+                                    </div>
+                                    <div class="relative grid md:grid-cols-2 items-center gap-8 md:gap-16">
+                                        <div class="md:pl-8 md:order-last">
+                                            <div
+                                                class="relative p-6 md:p-8 bg-background-light dark:bg-subtle-dark/50 border border-subtle-light dark:border-subtle-dark/50 rounded-lg rotate-1 transform-gpu">
+                                                <div class="absolute top-3 right-3 text-primary/50">
+                                                    <span class="material-symbols-outlined">chat_bubble</span>
+                                                </div>
+                                                <div class="flex items-center justify-between mb-4">
+                                                    <span
+                                                        class="text-xs font-semibold uppercase tracking-widest text-primary">Invitation</span>
+                                                </div>
+                                                <div class="bg-subtle-light dark:bg-background-dark p-4 rounded-md">
+                                                    <div class="flex gap-4">
+                                                        <div
+                                                            class="size-10 rounded-lg bg-primary/10 dark:bg-primary/20 flex-shrink-0">
+                                                        </div>
+                                                        <div class="w-full space-y-2">
+                                                            <div class="h-3 w-full bg-primary/20 rounded-full"></div>
+                                                            <div
+                                                                class="h-3 w-1/2 bg-primary/10 dark:bg-primary/20 rounded-full">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="mt-4 flex justify-end">
+                                                        <div class="h-7 w-2/5 bg-accent/80 rounded-full"></div>
+                                                    </div>
+                                                </div>
+                                                <div
+                                                    class="absolute -top-3 -right-3 size-8 bg-background-light dark:bg-subtle-dark border border-primary rounded-full flex items-center justify-center text-primary font-bold text-sm">
+                                                    4</div>
+                                            </div>
+                                        </div>
+                                        <div class="md:pr-8">
+                                            <h3 class="text-2xl font-bold text-primary">Exclusive Match</h3>
+                                            <p class="mt-2 text-lg text-text-light/80 dark:text-text-dark/80">Receive
+                                                Targeted Invitations. Clients find you. Receive direct, private
+                                                invitations to high-value projects that meet your rate and expertise,
+                                                eliminating the need to bid or compete.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="py-24 md:py-40">
+                    <div class="max-w-[90rem] mx-auto px-6 lg:px-12">
+                        <div class="flex flex-col gap-16 items-center">
+                            <div class="text-center max-w-4xl">
+                                <h2
+                                    class="text-text-light dark:text-text-dark text-5xl font-semibold leading-tight tracking-tighter lg:text-7xl">
+                                    Where Ambition Meets Expertise</h2>
+                                <p class="text-text-light/70 dark:text-text-dark/70 mt-8 text-xl leading-relaxed">
+                                    The traditional search is obsolete. Vera redefines how top-tier clients connect with
+                                    elite, vetted professionals for projects that truly matter.
+                                </p>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 w-full max-w-6xl">
+                                <div class="flex flex-col gap-4 text-center items-center">
+                                    <div class="text-primary text-5xl">
+                                        <span
+                                            class="material-symbols-outlined !text-6xl !font-light">auto_stories</span>
+                                    </div>
+                                    <div class="flex flex-col gap-2">
+                                        <h3
+                                            class="text-text-light dark:text-text-dark text-2xl font-medium leading-tight tracking-tight">
+                                            Curated Portfolios</h3>
+                                        <p
+                                            class="text-text-light/70 dark:text-text-dark/70 text-base font-normal leading-relaxed max-w-xs">
+                                            Hand-selected profiles showcasing proven expertise, ready for your most
+                                            ambitious projects.
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="flex flex-col gap-4 text-center items-center">
+                                    <div class="text-primary text-5xl">
+                                        <span
+                                            class="material-symbols-outlined !text-6xl !font-light">verified_user</span>
+                                    </div>
+                                    <div class="flex flex-col gap-2">
+                                        <h3
+                                            class="text-text-light dark:text-text-dark text-2xl font-medium leading-tight tracking-tight">
+                                            Vetted Excellence</h3>
+                                        <p
+                                            class="text-text-light/70 dark:text-text-dark/70 text-base font-normal leading-relaxed max-w-xs">
+                                            Every talent is rigorously evaluated for skill, experience, and reliability.
+                                            Hire with absolute confidence.
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="flex flex-col gap-4 text-center items-center">
+                                    <div class="text-primary text-5xl">
+                                        <span class="material-symbols-outlined !text-6xl !font-light">handshake</span>
+                                    </div>
+                                    <div class="flex flex-col gap-2">
+                                        <h3
+                                            class="text-text-light dark:text-text-dark text-2xl font-medium leading-tight tracking-tight">
+                                            Direct Connections</h3>
+                                        <p
+                                            class="text-text-light/70 dark:text-text-dark/70 text-base font-normal leading-relaxed max-w-xs">
+                                            Bypass the noise. Connect directly with professionals whose work speaks for
+                                            itself.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="py-24 md:py-40 bg-subtle-light dark:bg-subtle-dark">
+                    <div class="max-w-[90rem] mx-auto px-6 lg:px-12">
+                        <div class="grid lg:grid-cols-2 gap-16 items-center">
+                            <div class="w-full h-[600px] bg-center bg-no-repeat bg-cover rounded-xl shadow-lg"
+                                data-alt="Close-up of a designer sketching on a tablet, symbolizing creative problem-solving."
+                                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC22O-R_Sq_wahjwX3c4WUfSPLcbAi0MmBK6pGdhRx_f7Ke1YKcN1KS9jMzxGTRCgIAO1nAQAozuAWVGwQ9kb0rl3WbsIjX5kjoAQjiAOp_vshHBfW5GLv5sgMw6PP8u2JvJzfAMwyFdXR238vJNc5LiF4TeiJ3uFjeFmOuZ-PRTyQXJ-gvQeUaua7oZ98grnGIS-xvAUtPmhMw4AiURImINsP0xI3TBLeJDUFak4kjmJyBKbXMMC9NLn7Ef1xjLrR58k6h781EZuk");'>
+                            </div>
+                            <div class="flex flex-col gap-6">
+                                <h2
+                                    class="text-text-light dark:text-text-dark text-5xl font-semibold leading-tight tracking-tighter lg:text-7xl">
+                                    Elevate Your Vision</h2>
+                                <p class="text-text-light/70 dark:text-text-dark/70 text-lg leading-relaxed max-w-lg">
+                                    For clients who demand excellence, Vera offers unparalleled access to talent that
+                                    transforms complex challenges into remarkable achievements.
+                                </p>
+                                <div class="flex flex-col gap-8 mt-4">
+                                    <div class="flex gap-6 items-start">
+                                        <div class="text-accent text-3xl mt-1"><span
+                                                class="material-symbols-outlined !text-4xl !font-light">stars</span>
+                                        </div>
+                                        <div>
+                                            <h4
+                                                class="text-text-light dark:text-text-dark text-xl font-medium tracking-tight">
+                                                Impactful Outcomes</h4>
+                                            <p
+                                                class="text-text-light/70 dark:text-text-dark/70 text-base mt-1 leading-relaxed">
+                                                Beyond projects, we deliver partnerships that forge lasting value and
+                                                innovation for your business.</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex gap-6 items-start">
+                                        <div class="text-accent text-3xl mt-1"><span
+                                                class="material-symbols-outlined !text-4xl !font-light">diversity_1</span>
+                                        </div>
+                                        <div>
+                                            <h4
+                                                class="text-text-light dark:text-text-dark text-xl font-medium tracking-tight">
+                                                Seamless Collaboration</h4>
+                                            <p
+                                                class="text-text-light/70 dark:text-text-dark/70 text-base mt-1 leading-relaxed">
+                                                Experience a refined process, ensuring smooth communication and
+                                                efficient execution from start to finish.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="py-24 md:py-40">
+                    <div class="max-w-[90rem] mx-auto px-6 lg:px-12">
+                        <div class="grid lg:grid-cols-2 gap-16 items-center">
+                            <div class="w-full h-[600px] bg-center bg-no-repeat bg-cover rounded-xl shadow-lg lg:order-last"
+                                data-alt="A focused freelancer working on a laptop in a modern, well-lit workspace."
+                                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAWy1w6l40hfFck9I3hFsP-F88aYgUTUVk46qNm2M1WJwahZm3aLVWIGPX5DU_BHKVU3j5lOrjn-TXiNV9F8p2IelWLdHpOdCv_LWsjmPHhhJ-FAW5LBl-fUW3aa4XPZXVSASQpI3QHCvi0mNNv5N2X6g-wyLSRFqFwgyXBmO3k3WlQKtKf4eg2loR19JPkfM4AeOZFbCk3PJty9XZ7tjNqD51qYCLoNEQaWXC0i3yB_AvsncMSAUd0wcRPC1me0tdrXb6zFVcPecA");'>
+                            </div>
+                            <div class="flex flex-col gap-6">
+                                <h2
+                                    class="text-text-light dark:text-text-dark text-5xl font-semibold leading-tight tracking-tighter lg:text-7xl">
+                                    Showcase Your Craft</h2>
+                                <p class="text-text-light/70 dark:text-text-dark/70 text-lg leading-relaxed max-w-lg">
+                                    For exceptional talent, Vera is your stage. Connect with discerning clients who
+                                    recognize and reward true expertise, without the noise of traditional platforms.
+                                </p>
+                                <div class="flex flex-col gap-8 mt-4">
+                                    <div class="flex gap-6 items-start">
+                                        <div class="text-primary text-3xl mt-1"><span
+                                                class="material-symbols-outlined !text-4xl !font-light">payments</span>
+                                        </div>
+                                        <div>
+                                            <h4
+                                                class="text-text-light dark:text-text-dark text-xl font-medium tracking-tight">
+                                                Equitable Compensation</h4>
+                                            <p
+                                                class="text-text-light/70 dark:text-text-dark/70 text-base mt-1 leading-relaxed">
+                                                Receive project invitations that reflect your value, ensuring your
+                                                talent is fairly compensated.</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex gap-6 items-start">
+                                        <div class="text-primary text-3xl mt-1"><span
+                                                class="material-symbols-outlined !text-4xl !font-light">verified</span>
+                                        </div>
+                                        <div>
+                                            <h4
+                                                class="text-text-light dark:text-text-dark text-xl font-medium tracking-tight">
+                                                Prestigious Engagements</h4>
+                                            <p
+                                                class="text-text-light/70 dark:text-text-dark/70 text-base mt-1 leading-relaxed">
+                                                Access high-impact projects from leading companies, elevating your
+                                                portfolio and career trajectory.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="py-24 md:py-40 bg-subtle-light dark:bg-subtle-dark">
+                    <div class="max-w-[90rem] mx-auto px-6 lg:px-12">
+                        <div class="flex flex-col gap-16 items-center">
+                            <h2
+                                class="text-text-light dark:text-text-dark text-5xl font-semibold leading-tight tracking-tighter lg:text-7xl text-center max-w-4xl">
+                                Voices of Success</h2>
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 w-full max-w-6xl">
+                                <div
+                                    class="flex flex-col gap-6 p-8 bg-background-light dark:bg-background-dark rounded-xl shadow-sm border border-subtle-light dark:border-subtle-dark">
+                                    <p class="text-text-light/80 dark:text-text-dark/80 text-xl italic leading-relaxed">
+                                        "Vera transformed our hiring process. We accessed world-class talent in record
+                                        time, and the quality was unparalleled. It's the only platform we trust for our
+                                        critical projects."</p>
+                                    <div class="flex items-center gap-4 mt-2">
+                                        <div class="size-14 rounded-full bg-center bg-cover border border-subtle-light dark:border-subtle-dark"
+                                            data-alt="Portrait of a smiling professional woman"
+                                            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDVm5i7Fi6vZD9j8mLwcQhKjxO9p4woG6WfPQWbOHQeHzhNsnlePMsSjOlYHvzsitMoQrpN5rUj9fyjP5BHpeFbuPvkN2N0wIbeAxlTlIg8WKxMHr-w7l_b7GBNF33bBpz9eszo9hML4QpuYsmzTREOznPwbwQyg6GhICRYORG5a1EYDhgyZYkBsnuly0Hgwd_uEaf4djmSiuvqZ19VxLKIsLEIjPKdM8BZXoavXR0SgqeGsfmPF7hQ7eedXWp7gEx00Zu2zGPUMtI');">
+                                        </div>
+                                        <div>
+                                            <p class="font-semibold text-text-light dark:text-text-dark">Sarah Chen</p>
+                                            <p class="text-sm text-primary tracking-wide">DIRECTOR OF ENGINEERING,
+                                                FORTUNE 500</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div
+                                    class="flex flex-col gap-6 p-8 bg-background-light dark:bg-background-dark rounded-xl shadow-sm border border-subtle-light dark:border-subtle-dark">
+                                    <p class="text-text-light/80 dark:text-text-dark/80 text-xl italic leading-relaxed">
+                                        "This platform is a game-changer for top freelancers. I'm no longer competing on
+                                        price, but on value. The quality of clients and projects is beyond anything I've
+                                        seen on other marketplaces."</p>
+                                    <div class="flex items-center gap-4 mt-2">
+                                        <div class="size-14 rounded-full bg-center bg-cover border border-subtle-light dark:border-subtle-dark"
+                                            data-alt="Portrait of a smiling professional man"
+                                            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAwKwQgvfCTjsy16YNXlTzuT5nU5GBL-bkLa4D9ifhiseYfrhkMYUMZOZ04pOs8AL83-ExqP_f91jx7RSDzgcBbj9cAI2BcQHCSauAM0AhruyHeX5CGQpVMoPWkzruJFawXLKbIevK5Ngvg_Re8t8-0t6ImrgtzKJDXvd6lVekvPqDaWx5steK1-LJxlfIQ5c6ia_ZrAndy3xskxUQWMtqoPgXFqGG8WgzS15cQEWKoVhE5k6aOqJv4I67PwUIl15L2Skh2G9q1agM');">
+                                        </div>
+                                        <div>
+                                            <p class="font-semibold text-text-light dark:text-text-dark">David Lee</p>
+                                            <p class="text-sm text-primary tracking-wide">TOP 1% DEVELOPER</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+            <footer
+                class="bg-background-light dark:bg-background-dark border-t border-subtle-light dark:border-subtle-dark">
+                <div class="max-w-[90rem] mx-auto px-6 lg:px-12 py-16">
+                    <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-12">
+                        <div class="col-span-2 lg:col-span-1 flex flex-col gap-4">
+                            <a class="flex items-center gap-2.5" href="#">
+                                <svg class="h-8 w-8 text-primary" fill="none" height="24" stroke="currentColor"
+                                    stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"
+                                    width="24" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M2 16.5l5.5-5.5"></path>
+                                    <path d="M16.5 11L22 16.5"></path>
+                                    <path d="M12 22V2"></path>
+                                </svg>
+                                <h2
+                                    class="text-text-light dark:text-text-dark text-2xl font-semibold leading-tight tracking-tight">
+                                    Vera</h2>
+                            </a>
+                        </div>
+                        <div class="flex flex-col gap-4">
+                            <h4 class="font-medium text-text-light dark:text-text-dark tracking-wide">Product</h4>
+                            <a class="text-sm text-text-light/70 dark:text-text-dark/70 hover:text-primary dark:hover:text-white"
+                                href="#">How It Works</a>
+                            <a class="text-sm text-text-light/70 dark:text-text-dark/70 hover:text-primary dark:hover:text-white"
+                                href="#">For Clients</a>
+                            <a class="text-sm text-text-light/70 dark:text-text-dark/70 hover:text-primary dark:hover:text-white"
+                                href="#">For Talent</a>
+                        </div>
+                        <div class="flex flex-col gap-4">
+                            <h4 class="font-medium text-text-light dark:text-text-dark tracking-wide">Company</h4>
+                            <a class="text-sm text-text-light/70 dark:text-text-dark/70 hover:text-primary dark:hover:text-white"
+                                href="#">About Us</a>
+                            <a class="text-sm text-text-light/70 dark:text-text-dark/70 hover:text-primary dark:hover:text-white"
+                                href="#">Careers</a>
+                            <a class="text-sm text-text-light/70 dark:text-text-dark/70 hover:text-primary dark:hover:text-white"
+                                href="#">Contact</a>
+                        </div>
+                        <div class="flex flex-col gap-4">
+                            <h4 class="font-medium text-text-light dark:text-text-dark tracking-wide">Legal</h4>
+                            <a class="text-sm text-text-light/70 dark:text-text-dark/70 hover:text-primary dark:hover:text-white"
+                                href="#">Privacy Policy</a>
+                            <a class="text-sm text-text-light/70 dark:text-text-dark/70 hover:text-primary dark:hover:text-white"
+                                href="#">Terms of Service</a>
+                        </div>
+                        <div class="col-span-2 md:col-span-1 flex flex-col gap-4">
+                            <h4 class="font-medium text-text-light dark:text-text-dark tracking-wide">Join Us</h4>
+                            <button
+                                class="flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-full h-10 px-6 bg-primary text-white text-sm font-medium leading-normal tracking-wide hover:opacity-90 transition-opacity">
+                                <span class="truncate">Get Started</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="mt-16 pt-8 text-center text-sm text-text-light/60 dark:text-text-dark/60">
+                        <p>© 2024 Vera. All rights reserved.</p>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+    <script>
+        // Simple hero carousel logic
+        document.addEventListener('DOMContentLoaded', () => {
+            const carouselItems = document.querySelectorAll('.carousel-item');
+            let currentIndex = 0;
+            function showNextItem() {
+                carouselItems[currentIndex].classList.remove('active');
+                currentIndex = (currentIndex + 1) % carouselItems.length;
+                carouselItems[currentIndex].classList.add('active');
+            }
+            // Initialize first item as active
+            if (carouselItems.length > 0) {
+                carouselItems[0].classList.add('active');
+            }
+            // Change item every 5 seconds
+            setInterval(showNextItem, 5000);
+        });
+    </script>
+</body>
+
+</html>
